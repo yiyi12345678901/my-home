@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="1120" height="600" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bgS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="600" fill="url(#bgS)" rx="12"/>
+  <text x="40" y="44" font-size="22" font-weight="bold" fill="#f8fafc">SMA-Agent V1.1：Seven 七大核心系统架构图（Modular 模块化）</text>
+  <text x="40" y="68" font-size="13" fill="#94a3b8">首期范围：RDOPS（研发与运维）｜默认模式：OBSERVE（关闭自动外部写入）｜10 项 P0 全量保留</text>
+
+  <!-- System 7 Top Observability -->
+  <rect x="40" y="96" width="1040" height="72" rx="10" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="560" y="126" text-anchor="middle" font-size="16" font-weight="bold" fill="#eff6ff">⑦ 全链路监控与管理工作台（Observability &amp; Management Console）</text>
+  <text x="560" y="150" text-anchor="middle" font-size="12" fill="#bfdbfe">中文工作台 · 创建工作目标 · Ticket / Dashboard / Alerts 诊断预览 · 证据链追踪（本地：/dev/console）</text>
+
+  <!-- Main Row: 1 -> 2 -> 3 -> 4 -->
+  <rect x="40" y="210" width="230" height="148" rx="10" fill="#0f766e" stroke="#2dd4bf" stroke-width="1.5"/>
+  <text x="155" y="242" text-anchor="middle" font-size="15" font-weight="bold" fill="#f0fdfa">① 事件接入与可信处理</text>
+  <text x="155" y="264" text-anchor="middle" font-size="11.5" fill="#ccfbf1">Event Gateway</text>
+  <text x="155" y="294" text-anchor="middle" font-size="11.5" fill="#ecfeff">• source + event_id 幂等去重</text>
+  <text x="155" y="314" text-anchor="middle" font-size="11.5" fill="#ecfeff">• 本地：demo-event 模拟</text>
+  <text x="155" y="334" text-anchor="middle" font-size="11" fill="#99f6e4">正式规划：RabbitMQ / DLQ</text>
+
+  <line x1="270" y1="284" x2="306" y2="284" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arS)"/>
+
+  <rect x="310" y="210" width="230" height="148" rx="10" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="425" y="242" text-anchor="middle" font-size="15" font-weight="bold" fill="#eff6ff">② 智能决策与任务控制</text>
+  <text x="425" y="264" text-anchor="middle" font-size="11.5" fill="#dbeafe">Router &amp; Scheduler</text>
+  <text x="425" y="294" text-anchor="middle" font-size="11.5" fill="#eff6ff">• Planner / Worker 分离设计</text>
+  <text x="425" y="314" text-anchor="middle" font-size="11.5" fill="#eff6ff">• 本地：确定性 Router</text>
+  <text x="425" y="334" text-anchor="middle" font-size="11" fill="#bfdbfe">自动拆解任务：待验证</text>
+
+  <line x1="540" y1="284" x2="576" y2="284" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arS)"/>
+
+  <rect x="580" y="210" width="230" height="148" rx="10" fill="#4338ca" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="695" y="242" text-anchor="middle" font-size="15" font-weight="bold" fill="#eef2ff">③ 持久化工作流</text>
+  <text x="695" y="264" text-anchor="middle" font-size="11.5" fill="#c7d2fe">Persistent Workflow</text>
+  <text x="695" y="294" text-anchor="middle" font-size="11.5" fill="#eef2ff">• 跨天任务恢复与状态机</text>
+  <text x="695" y="314" text-anchor="middle" font-size="11.5" fill="#eef2ff">• 本地：单进程状态流转</text>
+  <text x="695" y="334" text-anchor="middle" font-size="11" fill="#c7d2fe">正式规划：Temporal</text>
+
+  <line x1="810" y1="284" x2="846" y2="284" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arS)"/>
+
+  <rect x="850" y="210" width="230" height="148" rx="10" fill="#7c3aed" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="965" y="242" text-anchor="middle" font-size="15" font-weight="bold" fill="#f5f3ff">④ 智能 Worker 执行</text>
+  <text x="965" y="264" text-anchor="middle" font-size="11.5" fill="#ddd6fe">Worker Execution</text>
+  <text x="965" y="294" text-anchor="middle" font-size="11.5" fill="#f5f3ff">• 模拟 Worker（无 Shell）</text>
+  <text x="965" y="314" text-anchor="middle" font-size="11.5" fill="#f5f3ff">• 不接真实 Git / IM / CI</text>
+  <text x="965" y="334" text-anchor="middle" font-size="11" fill="#ddd6fe">正式规划：隔离沙箱</text>
+
+  <!-- System 5 Governance & System 6 Memory -->
+  <rect x="40" y="402" width="500" height="128" rx="10" fill="#7f1d1d" stroke="#f87171" stroke-width="1.8"/>
+  <text x="290" y="436" text-anchor="middle" font-size="15" font-weight="bold" fill="#fef2f2">⑤ 安全与可信治理（Security &amp; Governance）</text>
+  <text x="290" y="464" text-anchor="middle" font-size="12" fill="#fee2e2">默认 OBSERVE 拒绝自动外部写入 · 高危审批只记录不执行 · CRITICAL 红色告警</text>
+  <text x="290" y="490" text-anchor="middle" font-size="11.5" fill="#fecaca">规划红线：OIDC/MFA · 工具隔离 · Prompt Injection 防护 · Kill Switch 紧急停止</text>
+
+  <rect x="580" y="402" width="500" height="128" rx="10" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="830" y="436" text-anchor="middle" font-size="15" font-weight="bold" fill="#f8fafc">⑥ 数据与长期记忆（Data &amp; Long-term Memory）</text>
+  <text x="830" y="464" text-anchor="middle" font-size="12" fill="#e2e8f0">本地冒烟：SQLite（.local/sma-agent-dev.db）保留 Ticket 与 Alert</text>
+  <text x="830" y="490" text-anchor="middle" font-size="11.5" fill="#cbd5e1">正式规划：PostgreSQL 权威状态层 · 记忆污染治理（隔离区/可信度/审批晋升）</text>
+
+  <text x="560" y="568" text-anchor="middle" font-size="11.5" fill="#94a3b8">注：本图区分“本地轻量 Starter 已验证边界”与“正式架构规划目标”，未将未验证项标注为生产已上线。</text>
+</svg>

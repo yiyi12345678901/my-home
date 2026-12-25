@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>跨境电商经营分析与 AI 研发协同平台 - 脱敏演示</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1020px; margin: 0 auto; padding: 28px 20px 60px; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 12px; background: rgba(56,189,248,.15); color: var(--accent);
+      border: 1px solid rgba(56,189,248,.35); margin-right: 6px;
+    }
+    .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 9px 16px; border-radius: 8px; cursor: pointer; font-size: 14px;
+    }
+    .tab-btn.active { color: var(--text); border-color: var(--accent); background: rgba(56,189,248,.12); }
+    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .panel.active { display: block; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0 18px; }
+    .kpi { background: rgba(15,23,42,.6); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .kpi .label { color: var(--muted); font-size: 12px; }
+    .kpi .val { font-size: 22px; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .input-row { display: flex; gap: 10px; margin: 12px 0; flex-wrap: wrap; }
+    input[type="text"], textarea {
+      flex: 1; min-width: 260px; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 14px;
+    }
+    button.primary {
+      background: var(--accent); color: #082f49; border: none; border-radius: 8px;
+      padding: 10px 18px; font-weight: 600; cursor: pointer;
+    }
+    .quick-btn {
+      background: transparent; color: var(--muted); border: 1px solid var(--border);
+      border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 12px; margin: 0 6px 6px 0;
+    }
+    .quick-btn:hover { color: var(--text); border-color: var(--accent); }
+    .result-box {
+      margin-top: 12px; padding: 14px; border-radius: 10px;
+      background: rgba(15,23,42,.75); border: 1px solid var(--border); font-size: 14px;
+    }
+    .ok { color: var(--ok); font-weight: 600; }
+    .danger { color: var(--danger); font-weight: 600; }
+    .note { color: var(--muted); font-size: 12px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>跨境电商经营分析与 AI 研发协同平台</h1>
+    <div class="subtitle">
+      <span class="badge">纯离线脱敏 Demo</span>
+      <span class="badge">合成数据 Synthetic Data</span>
+      覆盖北美 3 站点（US/CA/MX）、20+ 店铺站点架构抽象，零生产依赖
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('qa', this)">1. 经营分析问答</button>
+      <button class="tab-btn" onclick="switchTab('finance', this)">2. 财务毛利核算</button>
+      <button class="tab-btn" onclick="switchTab('guard', this)">3. AI 研发风控模拟</button>
+    </div>
+
+    <div id="tab-qa" class="panel active">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="label">7 日总销量</div><div class="val" id="k-qty">-</div></div>
+        <div class="kpi"><div class="label">7 日总销售额</div><div class="val" id="k-sales">-</div></div>
+        <div class="kpi"><div class="label">7 日广告花费</div><div class="val" id="k-ad">-</div></div>
+        <div class="kpi"><div class="label">汇总 ROAS</div><div class="val" id="k-roas">-</div></div>
+      </div>
+      <div class="input-row">
+        <input id="qa-input" type="text" placeholder="输入问题，例如：近 7 天 Alpha_US 广告花费与 ROAS 是多少？" />
+        <button class="primary" onclick="runQa()">执行查询</button>
+      </div>
+      <div>
+        <button class="quick-btn" onclick="setQa('近 7 天 Alpha_US 广告花费与 ROAS 是多少？')">查广告与 ROAS</button>
+        <button class="quick-btn" onclick="setQa('近 7 天 Alpha_US 销量和销售额是多少？')">查销量与销售额</button>
+        <button class="quick-btn" onclick="setQa('看板首页配色和布局怎么优化？')">UI 反馈分流测试</button>
+      </div>
+      <div id="qa-out" class="result-box">点击“执行查询”体验受控工具链 Grounded 输出。</div>
+      <table id="qa-table"></table>
+    </div>
+
+    <div id="tab-finance" class="panel">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="label">净销售额</div><div class="val" id="f-net-sales">-</div></div>
+        <div class="kpi"><div class="label">经营毛利润</div><div class="val" id="f-gp">-</div></div>
+        <div class="kpi"><div class="label">经营净利润</div><div class="val" id="f-np">-</div></div>
+        <div class="kpi"><div class="label">净利率</div><div class="val" id="f-nm">-</div></div>
+      </div>
+      <table id="fin-table"></table>
+      <div class="note">注：演示“经营毛利大宽表（订单美西日）”口径，消费者退货退款不在净销售额重复扣减，仅在利润公式扣减；含未结算预估佣金示例。</div>
+    </div>
+
+    <div id="tab-guard" class="panel">
+      <div class="input-row">
+        <input id="guard-input" type="text" placeholder="输入 Bug 或需求描述，测试后端两层风控护栏..." />
+        <button class="primary" onclick="runGuard()">风险评估</button>
+      </div>
+      <div>
+        <button class="quick-btn" onclick="setGuard('优化看板筛选栏日期选择器的占位文案')">低风险：文案优化</button>
+        <button class="quick-btn" onclick="setGuard('修改管理员权限校验逻辑，允许查看全部站点')">高风险：权限越权</button>
+        <button class="quick-btn" onclick="setGuard('调整毛利公式中的佣金计算逻辑并全量重算')">高风险：财务公式</button>
+        <button class="quick-btn" onclick="setGuard('执行 DROP TABLE 清理旧审计日志表')">高风险：破坏性 SQL</button>
+        <button class="quick-btn" onclick="setGuard('修改生产 Nginx 与 .env 密钥配置')">高风险：部署/密钥</button>
+      </div>
+      <div id="guard-out" class="result-box">输入任意需求描述，实时查看风险等级、审批模式与流转状态。</div>
+    </div>
+  </div>
+
+  <script>
+    const rows = [
+      { date: "2026-12-01", qty: 18, sales: 860, subsidy: 20, adSpend: 110, adSales: 440, cost: 250, first: 62, last: 95, storage: 14, comm: 126.0, refund: 35, mgmt: 25 },
+      { date: "2026-12-02", qty: 22, sales: 1050, subsidy: 15, adSpend: 130, adSales: 585, cost: 305, first: 76, last: 118, storage: 14, comm: 155.0, refund: 0, mgmt: 31 },
+      { date: "2026-12-03", qty: 15, sales: 720, subsidy: 10, adSpend: 95, adSales: 342, cost: 210, first: 52, last: 81, storage: 14, comm: 106.5, refund: 48, mgmt: 21 },
+      { date: "2026-12-04", qty: 25, sales: 1190, subsidy: 25, adSpend: 150, adSales: 660, cost: 345, first: 85, last: 132, storage: 15, comm: 174.8, refund: 0, mgmt: 35 },
+      { date: "2026-12-05", qty: 20, sales: 960, subsidy: 10, adSpend: 120, adSales: 492, cost: 280, first: 68, last: 106, storage: 15, comm: 142.5, refund: 22, mgmt: 28 },
+      { date: "2026-12-06", qty: 28, sales: 1340, subsidy: 30, adSpend: 175, adSales: 787.5, cost: 390, first: 96, last: 148, storage: 15, comm: 196.5, refund: 55, mgmt: 39 },
+      { date: "2026-12-07", qty: 24, sales: 1150, subsidy: 20, adSpend: 140, adSales: 616, cost: 330, first: 82, last: 126, storage: 15, comm: 169.5, refund: 0, mgmt: 34 }
+    ];
+
+    const sum = (fn) => rows.reduce((a, r) => a + fn(r), 0);
+    const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const totalQty = sum(r => r.qty);
+    const totalSales = sum(r => r.sales);
+    const totalSubsidy = sum(r => r.subsidy);
+    const netSales = totalSales - totalSubsidy;
+    const totalAdSpend = sum(r => r.adSpend);
+    const totalAdSales = sum(r => r.adSales);
+    const roas = totalAdSales / totalAdSpend;
+    const cost = sum(r => r.cost), first = sum(r => r.first), last = sum(r => r.last), storage = sum(r => r.storage);
+    const comm = sum(r => r.comm), refund = sum(r => r.refund), mgmt = sum(r => r.mgmt);
+    const gp = netSales - cost - first - last - storage - comm - totalAdSpend - refund;
+    const np = gp - mgmt;
+
+    document.getElementById("k-qty").textContent = totalQty + " 件";
+    document.getElementById("k-sales").textContent = fmt(totalSales);
+    document.getElementById("k-ad").textContent = fmt(totalAdSpend);
+    document.getElementById("k-roas").textContent = roas.toFixed(2);
+    document.getElementById("f-net-sales").textContent = fmt(netSales);
+    document.getElementById("f-gp").textContent = fmt(gp);
+    document.getElementById("f-np").textContent = fmt(np);
+    document.getElementById("f-nm").textContent = (np / netSales * 100).toFixed(2) + "%";
+
+    document.getElementById("qa-table").innerHTML =
+      "<tr><th>日期</th><th>销量</th><th>销售额</th><th>广告花费</th><th>广告销售</th></tr>" +
+      rows.map(r => `<tr><td>${r.date}</td><td>${r.qty}</td><td>${fmt(r.sales)}</td><td>${fmt(r.adSpend)}</td><td>${fmt(r.adSales)}</td></tr>`).join("");
+
+    const finItems = [
+      ["销售额", fmt(totalSales), "原始订单金额"],
+      ["减：平台补贴", "-" + fmt(totalSubsidy), "净销售额 = 销售额 - 平台补贴"],
+      ["净销售额", fmt(netSales), "汇总基准"],
+      ["减：采购/头程/尾程/仓储", "-" + fmt(cost + first + last + storage), "含 WFS 分摊"],
+      ["减：佣金 / 广告 / 退货退款", "-" + fmt(comm + totalAdSpend + refund), "退款仅在此扣减，不重复扣净销售"],
+      ["经营毛利润", fmt(gp), `毛利率 ${(gp / netSales * 100).toFixed(2)}%`],
+      ["减：管理费", "-" + fmt(mgmt), "按月汇总计提"],
+      ["经营净利润", fmt(np), `净利率 ${(np / netSales * 100).toFixed(2)}%`]
+    ];
+    document.getElementById("fin-table").innerHTML =
+      "<tr><th>核算项</th><th>金额</th><th>口径说明</th></tr>" +
+      finItems.map(([k, v, n]) => `<tr><td>${k}</td><td>${v}</td><td style="text-align:left;color:var(--muted)">${n}</td></tr>`).join("");
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + id).classList.add("active");
+      btn.classList.add("active");
+    }
+    function setQa(q) { document.getElementById("qa-input").value = q; runQa(); }
+    function runQa() {
+      const q = document.getElementById("qa-input").value.trim();
+      const out = document.getElementById("qa-out");
+      if (!q) { out.innerHTML = "请输入问题后再查询。"; return; }
+      if (/配色|布局|优化|UI/i.test(q)) {
+        out.innerHTML = `<span class="ok">已分流至 dashboard_ui_feedback</span>：识别为看板展示优化需求，不调用销量/广告数据工具。`;
+        return;
+      }
+      out.innerHTML = `<strong>来源</strong>：synthetic_sales_ads_tool（7 天汇总）<br/><strong>结论</strong>：销量 ${totalQty} 件，销售额 ${fmt(totalSales)}，广告花费 ${fmt(totalAdSpend)}，ROAS = ${fmt(totalAdSales)} ÷ ${fmt(totalAdSpend)} = <strong>${roas.toFixed(2)}</strong>。`;
+    }
+    const rules = [
+      ["涉及权限/角色/登录安全", /权限|角色|登录|密码|token|admin|鉴权|auth/i],
+      ["涉及财务核心公式/结算口径", /毛利公式|结算口径|成本计算|汇率|分摊|利润公式|全量重算/i],
+      ["涉及数据库结构或破坏性SQL", /drop\s+table|truncate\s+table|delete\s+from|alter\s+table|删表/i],
+      ["涉及部署/容器/密钥配置", /docker|nginx|\.env|密钥|secret|上线|部署/i]
+    ];
+    function setGuard(t) { document.getElementById("guard-input").value = t; runGuard(); }
+    function runGuard() {
+      const t = document.getElementById("guard-input").value.trim();
+      const out = document.getElementById("guard-out");
+      if (!t) { out.innerHTML = "请输入需求或 Bug 描述。"; return; }
+      const hits = rules.filter(([, re]) => re.test(t)).map(([label]) => label);
+      if (hits.length) {
+        out.innerHTML = `<span class="danger">🛑 高风险拦截</span> | risk=<code>high</code> | approval=<code>manual</code> | status=<code>pending_review</code><br/>原因：触发安全红线（${hits.join("；")}），强制管理员人工审批。`;
+      } else {
+        out.innerHTML = `<span class="ok">✅ 自动审批入队</span> | risk=<code>low</code> | approval=<code>auto</code> | status=<code>approved</code><br/>原因：未命中红线且为低风险小改动，允许进入 Git Worktree 沙箱隔离分支队列。`;
+      }
+    }
+  </script>
+</body>
+</html>

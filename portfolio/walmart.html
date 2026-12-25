@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Walmart 经营分析与 AI 研发助手｜案例详情</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+  <nav class="p-nav">
+    <div class="p-nav-inner">
+      <a class="p-brand" href="../portfolio.html">刘欣怡 · AI 技术作品集</a>
+      <div class="p-links">
+        <a href="../portfolio.html">总览</a>
+        <a class="active" href="walmart.html">Walmart 旗舰</a>
+        <a href="erp.html">ERP 业财一体化</a>
+        <a href="ai-rpa.html">企业 AI+RPA</a>
+        <a href="sma-agent.html">SMA-Agent 探索</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="p-wrap">
+    <section class="p-hero">
+      <span class="p-badge dark">01 · 首页旗舰项目</span>
+      <h1>Walmart 经营分析与 AI 研发助手</h1>
+      <p>面向北美 3 大站点（US / CA / MX）、20+ 店铺站点的多源经营分析与受控 AI 协同平台。</p>
+      <div class="p-actions">
+        <a class="p-btn primary" href="demos/walmart/index.html" target="_blank">新窗口打开可交互 Demo</a>
+        <a class="p-btn ghost" href="#demo-embed">页内体验 Demo</a>
+        <a class="p-btn ghost" href="#gallery">查看 8 张加水印看板截图</a>
+      </div>
+    </section>
+
+    <article class="p-card">
+      <h2>1. 业务问题</h2>
+      <p>北美多站点（US/CA/MX）20+ 店铺的销售、广告 SEM、库存风险、关键词排名与财务毛利分散在多个数据源中；传统报表存在多币种换算口径混乱、预估/实扣佣金混算、缺数难察觉的问题，且高频小改动研发需求堆积，直接放开 AI 改代码又面临财务公式与权限越权风险。</p>
+    </article>
+
+    <article class="p-card">
+      <h2>2. 本人贡献</h2>
+      <ul>
+        <li>设计受控经营分析问答 Agent 架构（意图路由 + 只读工具 + Grounded 渲染），避免大模型编造营收与毛利数字。</li>
+        <li>推动双轨财务毛利与风控引擎建模，明确经营口径与结算口径物理隔离。</li>
+        <li>设计并验证带 6 道安全护栏的 AI 研发协同沙箱流程（低风险入队隔离分支试跑，高风险强制人工审批）。</li>
+      </ul>
+    </article>
+
+    <article class="p-card">
+      <h2>3. 解决方案</h2>
+      <ul>
+        <li><strong>受控问答 Agent（防幻觉）</strong>：意图路由 → 只读工具调用 → Grounded 渲染，支持多轮追问上下文补全、UI 反馈分流与每日配额控制。</li>
+        <li><strong>双轨财务毛利与风控引擎</strong>：物理隔离“经营毛利大宽表（订单美西日）”与“结算毛利大宽表（结算入账日）”，透明标注实扣/预估佣金、缺数阻断与多渠道仓储费分摊。</li>
+        <li><strong>带 6 道安全护栏的 AI 研发助手</strong>：后端硬规则红线 + AI 风险评估结合，低风险小改动进入 Git Worktree 沙箱试跑；权限、财务公式、破坏性 SQL、部署配置等高风险变更强制人工审批与自动回滚。</li>
+      </ul>
+    </article>
+
+    <article class="p-card">
+      <h2>4. 技术实现</h2>
+      <div class="p-badges">
+        <span class="p-badge">FastAPI</span>
+        <span class="p-badge">Vue 3</span>
+        <span class="p-badge">Python</span>
+        <span class="p-badge">只读 Tool Calling</span>
+        <span class="p-badge">Git Worktree 沙箱</span>
+        <span class="p-badge">自动化测试 80+ 文件</span>
+      </div>
+      <p>核心数据链路实现多源采集、币种与时区统一、缺数阻断；Agent 问答层严格与写操作隔离，确保“查数走工具、结论带依据、高危必审批”。</p>
+    </article>
+
+    <article class="p-card">
+      <h2>5. 实际成果</h2>
+      <ul>
+        <li>覆盖北美 <strong>3 个站点（US / CA / MX）</strong>，本地巡检记录覆盖 <strong>20+ 店铺站点</strong>。</li>
+        <li>服务 <strong>10+ 业务/运营人员</strong>日常经营分析（已确认披露权限）。</li>
+        <li>建立 <strong>80+ 自动化测试文件</strong>，覆盖 Agent 意图与工具、财务分摊、数据校验与回退逻辑。</li>
+        <li>完成 <strong>2 条低风险需求的沙箱隔离分支执行验证</strong>，高风险需求均强制人工审批。</li>
+      </ul>
+    </article>
+
+    <article class="p-card" id="demo-embed">
+      <h2>6. 可验证证据（可交互脱敏 Demo + 8 张水印版看板截图）</h2>
+      <div class="p-notice"><strong>数据标注：</strong>以下 Demo 与看板截图均为脱敏/水印版展示，用于演示交互、失败阻断与审批流程，不含真实店铺营收或凭证。</div>
+      <iframe class="p-demo-frame" src="demos/walmart/index.html" title="Walmart 脱敏可交互 Demo"></iframe>
+
+      <h3 id="gallery" style="margin-top:24px;">看板截图（水印版 · 8 张）</h3>
+      <div class="p-gallery">
+        <figure><img src="assets/walmart/经营总览看板.png" alt="经营总览看板" /><figcaption>经营总览看板</figcaption></figure>
+        <figure><img src="assets/walmart/销售与利润增长看板.png" alt="销售与利润增长看板" /><figcaption>销售与利润增长看板</figcaption></figure>
+        <figure><img src="assets/walmart/增长与利润诊断看板.png" alt="增长与利润诊断看板" /><figcaption>增长与利润诊断看板</figcaption></figure>
+        <figure><img src="assets/walmart/财务利润中心看板.png" alt="财务利润中心看板" /><figcaption>财务利润中心看板</figcaption></figure>
+        <figure><img src="assets/walmart/广告与sem看板.png" alt="广告与 SEM 看板" /><figcaption>广告与 SEM 看板</figcaption></figure>
+        <figure><img src="assets/walmart/库存与风险看板.png" alt="库存与风险看板" /><figcaption>库存与风险看板</figcaption></figure>
+        <figure><img src="assets/walmart/关键词排名看板.png" alt="关键词排名看板" /><figcaption>关键词排名看板</figcaption></figure>
+        <figure><img src="assets/walmart/竞品分析看板.png" alt="竞品分析看板" /><figcaption>竞品分析看板</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="p-card">
+      <h2>7. 当前限制</h2>
+      <ul>
+        <li>公网展示页面采用离线脱敏 Demo 与水印截图，不直接连接内部生产数据库或真实店铺 API。</li>
+        <li>涉及财务口径、权限矩阵、破坏性 SQL 与生产部署的高风险研发需求，严格保持人工审批，不开放全自动无人值守上线。</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="p-footer"><a href="../portfolio.html">← 返回 AI 技术作品集总览</a></footer>
+</body>
+</html>

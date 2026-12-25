@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企业 AI 与 RPA 应用轻量演示台（100% 合成模拟）</title>
+  <style>
+    :root { --bg:#f1f5f9; --card:#fff; --text:#0f172a; --muted:#64748b; --primary:#2563eb; --ok:#16a34a; --warn:#d97706; --err:#dc2626; --border:#e2e8f0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; background:var(--bg); color:var(--text); padding:24px; line-height:1.5; }
+    .wrap { max-width:1080px; margin:0 auto; }
+    header { background:linear-gradient(135deg,#0f172a,#2563eb); color:#fff; padding:22px 26px; border-radius:14px; margin-bottom:18px; }
+    header h1 { font-size:21px; margin-bottom:4px; }
+    header p { font-size:13px; opacity:0.9; }
+    .tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+    .btn { padding:9px 16px; border:1px solid var(--border); background:#fff; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; }
+    .btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .panel { display:none; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; }
+    .panel.active { display:block; }
+    .card { border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:12px; background:#f8fafc; }
+    .badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; margin-right:6px; }
+    .b-ok { background:#dcfce7; color:#166534; }
+    .b-warn { background:#fef3c7; color:#92400e; }
+    .b-err { background:#fee2e2; color:#991b1b; }
+    .label { font-size:12px; color:var(--muted); margin:6px 0 2px; font-weight:600; }
+    .out { background:#fff; border:1px solid var(--border); padding:10px 12px; border-radius:6px; font-size:13px; }
+    footer { text-align:center; font-size:12px; color:var(--muted); margin-top:16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>企业 AI 与 RPA 应用轻量演示台（合成数据 · 模拟演示）</h1>
+      <p>不连接任何真实业务平台，不发送真实客服消息，不上架真实商品；仅用于作品集展示核心控制机制。</p>
+    </header>
+
+    <div class="tabs">
+      <button class="btn active" onclick="show('kb', this)">01 企业知识库问答（RAG）</button>
+      <button class="btn" onclick="show('cs', this)">02 智能客服 Agent</button>
+      <button class="btn" onclick="show('ls', this)">03 Listing 上架校验</button>
+    </div>
+
+    <section id="tab-kb" class="panel active">
+      <div class="card">
+        <span class="badge b-ok">正常引用</span><strong>场景：在途调拨口径查询（模拟）</strong>
+        <div class="label">输入提问</div>
+        <div class="out">海外仓调拨出库后，月末尚未入库应该怎么处理？</div>
+        <div class="label">输出（附引用来源）</div>
+        <div class="out">根据《月度关账与在途调拨口径说明（v2.1）》[1]：应计入“调拨在途”差异项，在异常台账中标记责任仓与预计入库日期，待对方仓确认入库后自动冲销。</div>
+      </div>
+      <div class="card">
+        <span class="badge b-warn">异常告警</span><strong>场景：扫描件解析为空</strong>
+        <div class="out">检测到目标文档切片文本为空，已记录异常日志并提示：“该文档暂不支持自动检索，请联系知识库管理员补传可读版本。”</div>
+      </div>
+      <div class="card">
+        <span class="badge b-err">安全拒答</span><strong>场景：越权查询财务薪资制度</strong>
+        <div class="out">权限过滤器拦截（当前角色：普通运营）。安全拒答：“未检索到您当前权限范围内的相关制度，如需查阅请联系对应部门授权。”</div>
+      </div>
+    </section>
+
+    <section id="tab-cs" class="panel">
+      <div class="card">
+        <span class="badge b-ok">低风险自动回复</span><strong>订单 #DEMO-88412 物流查询</strong>
+        <div class="out">意图：LOGISTICS_TRACKING｜状态：已发货，预计 3 个工作日送达｜生成回复：“您好！您的模拟订单 #DEMO-88412 目前已发出，运输状态正常，预计 3 个工作日内送达。”</div>
+      </div>
+      <div class="card">
+        <span class="badge b-warn">异常处理</span><strong>缺失订单号 / 接口超时</strong>
+        <div class="out">绝不编造物流进度。引导买家补充订单号；若二次查询失败则自动转入人工队列。</div>
+      </div>
+      <div class="card">
+        <span class="badge b-err">人工接管</span><strong>高风险客诉（破损+全额赔偿+威胁差评）</strong>
+        <div class="out">风险评级：HIGH_RISK_COMPLAINT｜<strong>已禁止自动承诺赔付</strong>，立即转人工接管并推送工单摘要与建议安抚话术。</div>
+      </div>
+    </section>
+
+    <section id="tab-ls" class="panel">
+      <div class="card">
+        <span class="badge b-ok">校验通过</span><strong>DEMO-PET-001（合成商品）</strong>
+        <div class="out">Title (67 字符)：Foldable Steel Wire Pet Cage 60x42x48cm, Collapsible Travel Dog Crate<br/>校验项：SKU ✓｜Material ✓｜Dimensions ✓｜Price ✓｜可导出模拟上架表</div>
+      </div>
+      <div class="card">
+        <span class="badge b-warn">字段拦截</span><strong>DEMO-PET-002（模拟错误）</strong>
+        <div class="out">[Error] title_length=218 &gt; 200；[Error] dimensions is required → 已标红拦截，禁止导出。</div>
+      </div>
+      <div class="card">
+        <span class="badge b-err">人工复核</span><strong>违禁/夸大词检测</strong>
+        <div class="out">检测到卖点含“100% 绝对防水防咬”，触发风险告警，转人工修订为“Water-resistant coating”。</div>
+      </div>
+    </section>
+
+    <footer>企业 AI 与 RPA 应用案例集 · 本地轻量演示台（100% 合成模拟数据）</footer>
+  </div>
+  <script>
+    function show(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

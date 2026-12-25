@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERP 业财一体化项目｜案例详情</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+  <nav class="p-nav">
+    <div class="p-nav-inner">
+      <a class="p-brand" href="../portfolio.html">刘欣怡 · AI 技术作品集</a>
+      <div class="p-links">
+        <a href="../portfolio.html">总览</a>
+        <a href="walmart.html">Walmart 旗舰</a>
+        <a class="active" href="erp.html">ERP 业财一体化</a>
+        <a href="ai-rpa.html">企业 AI+RPA</a>
+        <a href="sma-agent.html">SMA-Agent 探索</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="p-wrap">
+    <section class="p-hero">
+      <span class="p-badge dark">02 · 企业级交付与跨系统集成</span>
+      <h1>跨境多平台 ERP 业财一体化项目（领星 + 金蝶 API 直连）</h1>
+      <p>打通“订单 → 履约/物流跟踪 → 库存快照与流水 → 自动提现结算 → 财务月度对账”端到端闭环。</p>
+      <div class="p-actions">
+        <a class="p-btn primary" href="demos/erp/index.html" target="_blank">打开虚拟数据轻量示意页</a>
+      </div>
+    </section>
+
+    <article class="p-card">
+      <h2>1. 业务问题</h2>
+      <p>多跨境电商平台（Amazon/FBA、eBay、Temu、TikTok Shop、Allegro、OTTO、独立站等）与数十家海外仓 WMS（欧/美/日/中东/拉美）数据孤岛严重，报表字段/时区不统一，SKU 映射分散；财务月末需人工导表清洗核对，<strong>一次月度对账耗时约 7 天</strong>。</p>
+    </article>
+
+    <article class="p-card">
+      <h2>2. 本人贡献</h2>
+      <p>作为<strong>核心项目成员</strong>，参与并推动“领星 ERP + 金蝶财务系统 <strong>API 直连</strong> 端到端全链路项目”落地；推进自动提现、物流跟踪单号及多海外仓即时库存/流水标准化采集模块；横跨财务、仓储、运营、IT 与外部服务商协同约 <strong>30–40 名跨部门伙伴（矩阵协作，非直属下属）</strong>。</p>
+    </article>
+
+    <article class="p-card">
+      <h2>3. 解决方案</h2>
+      <p>不推翻重造现有核心 ERP，而是在异构系统之间构建轻量数据集成与业财核对层：统一关账基准时点（如 0 点快照）、动静分离双管道采集（快照 + 流水）、复合唯一键幂等去重、双向自动勾稽校验，以及异常队列与无 API 长尾仓标准模板兜底。</p>
+      <img class="p-img-full" src="assets/erp/系统架构图.svg" alt="ERP 业财一体化系统架构图" />
+      <img class="p-img-full" src="assets/erp/业务流程图.svg" alt="ERP 业财一体化业务流程图" />
+    </article>
+
+    <article class="p-card">
+      <h2>4. 技术实现</h2>
+      <div class="p-badges">
+        <span class="p-badge">领星 ERP</span>
+        <span class="p-badge">金蝶 API 直连</span>
+        <span class="p-badge">Python 适配器</span>
+        <span class="p-badge">数据库存储过程</span>
+        <span class="p-badge">幂等校验</span>
+      </div>
+      <p>外层统一数据标准模型，内层按海外仓封装独立适配器隔离接口波动；批量聚合与核对逻辑下沉至数据库存储过程，兼顾性能与财务口径集中管控。</p>
+    </article>
+
+    <article class="p-card">
+      <h2>5. 实际成果</h2>
+      <img class="p-img-full" src="assets/erp/优化前后对比图.svg" alt="优化前后对比图：7天→1天" />
+      <p><strong>已核实核心成果</strong>：经财务统计，<strong>月度对账周期由 7 天缩短至 1 天</strong>（效率提升约 85.7%）。其余未核实指标（如库存准确率、单据效率等）绝不补造。</p>
+    </article>
+
+    <article class="p-card">
+      <h2>6. 可验证证据（虚拟数据轻量示意页）</h2>
+      <iframe class="p-demo-frame" src="demos/erp/index.html" title="ERP 业财一体化轻量示意页"></iframe>
+    </article>
+
+    <article class="p-card">
+      <h2>7. 当前限制</h2>
+      <ul>
+        <li>展示页面全部采用 100% 虚构演示数据，不含公司原始代码、客户/供应商资料或真实财务明细。</li>
+        <li>极少数无 API 的长尾海外仓仍依赖标准 Excel 模板人工导入兜底。</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="p-footer"><a href="../portfolio.html">← 返回 AI 技术作品集总览</a></footer>
+</body>
+</html>

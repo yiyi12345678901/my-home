@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMA-Agent V1.1 技术探索｜案例详情</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+  <nav class="p-nav">
+    <div class="p-nav-inner">
+      <a class="p-brand" href="../portfolio.html">刘欣怡 · AI 技术作品集</a>
+      <div class="p-links">
+        <a href="../portfolio.html">总览</a>
+        <a href="walmart.html">Walmart 旗舰</a>
+        <a href="erp.html">ERP 业财一体化</a>
+        <a href="ai-rpa.html">企业 AI+RPA</a>
+        <a class="active" href="sma-agent.html">SMA-Agent 探索</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="p-wrap">
+    <section class="p-hero">
+      <span class="p-badge dark">04 · 可选技术探索（明确当前阶段）</span>
+      <h1>SMA-Agent V1.1：面向 RDOPS 的可控多 Agent 架构探索</h1>
+      <p>冻结 Seven 七大核心系统 + Modular 模块化 + 10 项 P0 安全红线 + OBSERVE 默认只读模式；诚实区分已实现原型与未验证规划。</p>
+    </section>
+
+    <article class="p-card">
+      <h2>1. 业务问题</h2>
+      <p>在研发与运维（RDOPS）等高风险、长周期场景中，通用聊天机器人无法保障跨天任务恢复、权限隔离、外部操作幂等与结果可验证性。</p>
+    </article>
+
+    <article class="p-card">
+      <h2>2. 本人贡献</h2>
+      <p>提出 <strong>Seven 七大核心系统 + Modular</strong> 架构方向；主导产品设计与 <strong>10 项 P0</strong> 安全红线定义；确立 <code>OBSERVE</code> 默认模式与高危操作“只记录审批不执行”边界；亲自执行本地启动、工作台体验与验收判定（AI 协助部分骨架代码与测试编写）。</p>
+    </article>
+
+    <article class="p-card">
+      <h2>3. 解决方案</h2>
+      <img class="p-img-full" src="assets/sma/七大系统架构图.svg" alt="SMA-Agent 七大核心系统架构图" />
+      <img class="p-img-full" src="assets/sma/Agent生命周期及权限流程图.svg" alt="SMA-Agent 生命周期与权限审批流程图" />
+    </article>
+
+    <article class="p-card">
+      <h2>4. 技术实现</h2>
+      <p>当前本地轻量化 Starter 采用 <code>FastAPI + SQLite + 确定性 Router + 模拟 Worker</code> 验证模块边界；正式生产架构规划接入 PostgreSQL、RabbitMQ、Temporal、OIDC/MFA 与隔离沙箱。</p>
+    </article>
+
+    <article class="p-card">
+      <h2>5. 实际成果</h2>
+      <ul>
+        <li><code>GET /api/v1/health/ready</code> 返回 <code>OBSERVE</code> 默认模式；</li>
+        <li><code>POST /api/v1/dev/demo-event</code> 注入模拟研发事件生成 <code>OBSERVE_PROPOSED</code> Ticket；</li>
+        <li>重复提交相同 <code>source + event_id</code> 命中幂等去重；高危操作被阻断并生成 <code>CRITICAL</code> 红色告警；</li>
+        <li>现有中文工作台与创建工作目标基础体验可用。</li>
+      </ul>
+    </article>
+
+    <article class="p-card">
+      <h2>6. 可验证证据（已实现 / 实测 / 未验证对照）</h2>
+      <table class="p-table">
+        <tr><th>类别</th><th>状态</th><th>说明</th></tr>
+        <tr><td>本地 Starter 模块边界 / 幂等 / 高危阻断</td><td><span class="p-badge ok">实测通过</span></td><td>FastAPI + SQLite + <code>pytest -q</code> 离线验证</td></tr>
+        <tr><td>P0-02 / 05 / 06 / 10</td><td><span class="p-badge warn">PARTIAL</span></td><td>仅有本地最小演示或边界，<strong>不代表 P0 验收通过</strong></td></tr>
+        <tr><td>连续多轮交互 / 目标自动生成任务</td><td><span class="p-badge err">待验证</span></td><td>需后续验证，未作为已完成能力宣传</td></tr>
+        <tr><td>PostgreSQL / RabbitMQ / Temporal / 沙箱</td><td><span class="p-badge err">未验证</span></td><td>属正式生产集成阶段规划</td></tr>
+      </table>
+    </article>
+
+    <article class="p-card">
+      <h2>7. 当前限制</h2>
+      <p>本项目当前定位为<strong>技术探索型架构与原型验证</strong>，未接入真实 Git/IM/CI，未启用真实大模型调用，不以完整生产级自治作为对外宣传口径。</p>
+    </article>
+  </main>
+
+  <footer class="p-footer"><a href="../portfolio.html">← 返回 AI 技术作品集总览</a></footer>
+</body>
+</html>

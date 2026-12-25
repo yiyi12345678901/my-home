@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2f7"/>
+    </linearGradient>
+    <linearGradient id="headerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="680" fill="url(#bg)" rx="12"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1120" height="76" fill="url(#headerGrad)" rx="12"/>
+  <rect x="0" y="56" width="1120" height="20" fill="url(#headerGrad)"/>
+  <text x="36" y="34" font-size="22" font-weight="bold" fill="#ffffff">多平台 / 多海外仓 ERP 业财一体化集成架构图（脱敏示意）</text>
+  <text x="36" y="58" font-size="13" fill="#dbeafe">定位：在现有异构平台、OMS/ERP、海外仓 WMS 与财务系统之间构建轻量数据集成与业财核对中台</text>
+
+  <!-- Layer 1: Channels & Fulfillment Sources -->
+  <rect x="32" y="100" width="1056" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="32" y="100" width="160" height="112" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="112" y="148" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">① 外部异构源层</text>
+  <text x="112" y="170" text-anchor="middle" font-size="11" fill="#475569">多平台 / 多海外仓</text>
+
+  <rect x="212" y="118" width="205" height="76" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="314" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">主流跨境电商平台</text>
+  <text x="314" y="162" text-anchor="middle" font-size="11" fill="#475569">Amazon/FBA · eBay · Temu</text>
+  <text x="314" y="179" text-anchor="middle" font-size="11" fill="#475569">TikTok · Allegro · OTTO · 独立站</text>
+
+  <rect x="434" y="118" width="205" height="76" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="536" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">现有 ERP / OMS 生态</text>
+  <text x="536" y="162" text-anchor="middle" font-size="11" fill="#475569">多平台订单汇集 · 店铺映射</text>
+  <text x="536" y="179" text-anchor="middle" font-size="11" fill="#475569">商品主数据 · 履约路由</text>
+
+  <rect x="656" y="118" width="205" height="76" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="758" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">第三方海外仓 WMS</text>
+  <text x="758" y="162" text-anchor="middle" font-size="11" fill="#475569">欧 / 美 / 日 / 中东 / 拉美仓</text>
+  <text x="758" y="179" text-anchor="middle" font-size="11" fill="#475569">即时库存 API · 流水明细 API</text>
+
+  <rect x="878" y="118" width="190" height="76" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="973" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">无 API 长尾仓兜底</text>
+  <text x="973" y="162" text-anchor="middle" font-size="11" fill="#78350f">标准化 Excel 模板</text>
+  <text x="973" y="179" text-anchor="middle" font-size="11" fill="#78350f">人工定期导入校验</text>
+
+  <!-- Arrows 1 -> 2 -->
+  <line x1="314" y1="212" x2="314" y2="246" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="536" y1="212" x2="536" y2="246" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="758" y1="212" x2="758" y2="246" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="973" y1="212" x2="973" y2="246" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: Adapter & Ingestion -->
+  <rect x="32" y="250" width="1056" height="104" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="32" y="250" width="160" height="104" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="112" y="294" text-anchor="middle" font-size="15" font-weight="bold" fill="#065f46">② 接口适配与采集层</text>
+  <text x="112" y="316" text-anchor="middle" font-size="11" fill="#475569">解耦 · 容错 · 动静分离</text>
+
+  <rect x="212" y="268" width="268" height="68" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="346" y="294" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">主数据同步管道</text>
+  <text x="346" y="314" text-anchor="middle" font-size="11" fill="#334155">仓库档案 · 商品/SKU · Listing 映射关系</text>
+
+  <rect x="498" y="268" width="276" height="68" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="636" y="294" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">即时库存快照管道（低频全量）</text>
+  <text x="636" y="314" text-anchor="middle" font-size="11" fill="#334155">统一账期基准时点（如 0 点）自动归档</text>
+
+  <rect x="792" y="268" width="276" height="68" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="930" y="294" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">库存流水管道（准实时增量）</text>
+  <text x="930" y="314" text-anchor="middle" font-size="11" fill="#334155">入库 · 出库 · 调拨 · 退件 · 盘盈亏</text>
+
+  <!-- Arrows 2 -> 3 -->
+  <line x1="346" y1="354" x2="346" y2="388" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="636" y1="354" x2="636" y2="388" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="930" y1="354" x2="930" y2="388" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+  <!-- Layer 3: Standardization & Storage -->
+  <rect x="32" y="392" width="1056" height="106" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="32" y="392" width="160" height="106" rx="10" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="112" y="438" text-anchor="middle" font-size="15" font-weight="bold" fill="#3730a3">③ 标准化与存储层</text>
+  <text x="112" y="460" text-anchor="middle" font-size="11" fill="#475569">统一口径 · 幂等校验</text>
+
+  <rect x="212" y="410" width="268" height="70" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2"/>
+  <text x="346" y="436" text-anchor="middle" font-size="13" font-weight="bold" fill="#312e81">字段与口径标准化引擎</text>
+  <text x="346" y="456" text-anchor="middle" font-size="11" fill="#334155">时间戳/时区转换 · 出入库正负号统一</text>
+  <text x="346" y="471" text-anchor="middle" font-size="11" fill="#334155">单据类型映射 · 复合唯一键去重</text>
+
+  <rect x="498" y="410" width="276" height="70" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2"/>
+  <text x="636" y="436" text-anchor="middle" font-size="13" font-weight="bold" fill="#312e81">数据库存储过程与核对池</text>
+  <text x="636" y="456" text-anchor="middle" font-size="11" fill="#334155">期初 + 入库 - 出库 ± 调整 = 期末</text>
+  <text x="636" y="471" text-anchor="middle" font-size="11" fill="#334155">跨仓调拨在途 / 海外仓转 FBA 追踪</text>
+
+  <rect x="792" y="410" width="276" height="70" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="930" y="436" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">异常日志与差异隔离队列</text>
+  <text x="930" y="456" text-anchor="middle" font-size="11" fill="#7f1d1d">接口超时 / 缺失映射 / 重复流水捕获</text>
+  <text x="930" y="471" text-anchor="middle" font-size="11" fill="#7f1d1d">分级告警 · 人工复核与补数重跑</text>
+
+  <!-- Arrows 3 -> 4 -->
+  <line x1="346" y1="498" x2="346" y2="532" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="636" y1="498" x2="636" y2="532" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="930" y1="498" x2="930" y2="532" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Layer 4: Output & Finance -->
+  <rect x="32" y="536" width="1056" height="104" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="32" y="536" width="160" height="104" rx="10" fill="#fef3c7" stroke="#fde68a" stroke-width="1"/>
+  <text x="112" y="582" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">④ 业财应用与输出层</text>
+  <text x="112" y="604" text-anchor="middle" font-size="11" fill="#475569">对账 · 结算 · 经营分析</text>
+
+  <rect x="212" y="556" width="268" height="64" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="346" y="582" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">标准化库存与流水报表</text>
+  <text x="346" y="602" text-anchor="middle" font-size="11" fill="#78350f">供运营 / 仓储实时核查与补货决策</text>
+
+  <rect x="498" y="556" width="276" height="64" rx="8" fill="#dcfce7" stroke="#4ade80" stroke-width="1.8"/>
+  <text x="636" y="582" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">财务月度对账与关账中心</text>
+  <text x="636" y="602" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">✓ 已核实：月度对账 7 天 → 1 天</text>
+
+  <rect x="792" y="556" width="276" height="64" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="930" y="582" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">差异台账与跨部门协同 SOP</text>
+  <text x="930" y="602" text-anchor="middle" font-size="11" fill="#78350f">异常责任归属 · 飞书台账闭环留痕</text>
+
+  <!-- Footer -->
+  <text x="560" y="662" text-anchor="middle" font-size="11" fill="#64748b">说明：本图为企业级脱敏架构示意，未包含真实内部接口地址、凭证或公司源代码。</text>
+</svg>

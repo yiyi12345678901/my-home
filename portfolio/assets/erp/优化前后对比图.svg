@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2f7"/>
+    </linearGradient>
+    <linearGradient id="barBefore" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="barAfter" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <filter id="sh3" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="480" fill="url(#bg3)" rx="12"/>
+
+  <!-- Header -->
+  <text x="40" y="46" font-size="22" font-weight="bold" fill="#0f172a">ERP 业财一体化项目：优化前后对比图</text>
+  <text x="40" y="70" font-size="13" fill="#475569">严守真实性原则：仅展示已核实数据，未核实指标明确标注为“待确认”，绝不补造</text>
+
+  <!-- Main Verified Metric Card -->
+  <rect x="40" y="96" width="920" height="196" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh3)"/>
+  <rect x="64" y="116" width="126" height="26" rx="13" fill="#dcfce7"/>
+  <text x="127" y="133" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">✓ 财务已核实指标</text>
+  <text x="206" y="135" font-size="18" font-weight="bold" fill="#0f172a">财务月度对账周期（缩短约 85.7%）</text>
+
+  <!-- Before Bar -->
+  <text x="64" y="182" font-size="14" font-weight="bold" fill="#991b1b">优化前（人工多表核对）</text>
+  <rect x="260" y="162" width="560" height="32" rx="6" fill="#fee2e2"/>
+  <rect x="260" y="162" width="560" height="32" rx="6" fill="url(#barBefore)"/>
+  <text x="840" y="184" font-size="18" font-weight="bold" fill="#b91c1c">7 天 / 月</text>
+
+  <!-- After Bar -->
+  <text x="64" y="238" font-size="14" font-weight="bold" fill="#166534">优化后（统一口径+自动勾稽）</text>
+  <rect x="260" y="218" width="560" height="32" rx="6" fill="#dcfce7"/>
+  <rect x="260" y="218" width="80" height="32" rx="6" fill="url(#barAfter)"/>
+  <text x="360" y="240" font-size="18" font-weight="bold" fill="#15803d">1 天 / 月</text>
+
+  <text x="64" y="274" font-size="12" fill="#64748b">变化来源：固定 0 点库存快照基准 + 标准化库存流水采集 + 期初/流水/期末自动校验 + 异常清单前置处理</text>
+
+  <!-- Qualitative Before / After Comparison -->
+  <rect x="40" y="314" width="446" height="126" rx="10" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5"/>
+  <text x="64" y="344" font-size="15" font-weight="bold" fill="#9f1239">数字化前（典型痛点）</text>
+  <text x="64" y="370" font-size="12.5" fill="#4c0519">• 多海外仓报表字段、时区、状态各异</text>
+  <text x="64" y="392" font-size="12.5" fill="#4c0519">• 仅依赖人工导出静态库存，流水割裂难溯源</text>
+  <text x="64" y="414" font-size="12.5" fill="#4c0519">• 差异在月末关账才暴露，跨部门反复扯皮</text>
+
+  <rect x="514" y="314" width="446" height="126" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+  <text x="538" y="344" font-size="15" font-weight="bold" fill="#166534">数字化后（定性改善）</text>
+  <text x="538" y="370" font-size="12.5" fill="#14532d">• 统一标准模型 + 逐仓独立适配器解耦</text>
+  <text x="538" y="392" font-size="12.5" fill="#14532d">• 快照 + 流水双轨核对，每笔差异可追到单据</text>
+  <text x="538" y="414" font-size="12.5" fill="#14532d">• 异常前置隔离 + 共享台账闭环（30–40人协作）</text>
+
+  <text x="500" y="464" text-anchor="middle" font-size="11" fill="#64748b">待确认指标（库存准确率、单据效率、接口覆盖率等）：核实并获本人批准后再补充至正式版本。</text>
+</svg>

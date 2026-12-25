@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERP 业财一体化轻量示意页（虚拟数据演示）</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #1e3a5f, #2563eb);
+      color: #fff;
+      padding: 24px 28px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.16);
+    }
+    header h1 { font-size: 22px; margin-bottom: 6px; }
+    header p { font-size: 13px; opacity: 0.9; }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-demo { background: rgba(255,255,255,0.2); color: #fff; margin-left: 8px; }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    .badge-err { background: #fee2e2; color: #991b1b; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .value { font-size: 24px; font-weight: 700; margin: 4px 0; }
+    .kpi .sub { font-size: 11px; color: var(--muted); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .panel.active { display: block; }
+    .panel h2 { font-size: 16px; margin-bottom: 6px; }
+    .panel .desc { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: #f8fafc; font-weight: 600; color: #334155; }
+    tr:hover td { background: #f8fafc; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+    .notice {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #1e3a8a;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ERP 业财一体化轻量示意页 <span class="badge badge-demo">100% 虚拟演示数据</span></h1>
+      <p>用于求职作品集演示“订单 → 履约 → 库存快照与流水 → 财务月度勾稽对账 → 异常闭环”的数据流转逻辑</p>
+    </header>
+
+    <div class="notice">
+      <strong>合规说明：</strong>本页全部仓库、SKU、订单号、金额与流水均为<strong>虚构演示数据</strong>，仅展示业财一体化核对逻辑，不含任何真实公司信息。
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">财务月度对账周期（真实已核实）</div>
+        <div class="value" style="color: var(--success);">7 天 → 1 天</div>
+        <div class="sub">效率提升约 85.7%（财务统计）</div>
+      </div>
+      <div class="kpi">
+        <div class="label">演示账期</div>
+        <div class="value">2026-11</div>
+        <div class="sub">统一基准：月末 00:00 快照</div>
+      </div>
+      <div class="kpi">
+        <div class="label">演示 SKU 勾稽通过率</div>
+        <div class="value" style="color: var(--primary);">2 / 3</div>
+        <div class="sub">1 项存在跨期调拨差异（已隔离）</div>
+      </div>
+      <div class="kpi">
+        <div class="label">跨部门协作规模</div>
+        <div class="value">30–40 人</div>
+        <div class="sub">矩阵式横向协作（非直属下属）</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('recon', this)">1. 业财勾稽总览</button>
+      <button class="tab-btn" onclick="switchTab('order', this)">2. 虚拟订单与履约</button>
+      <button class="tab-btn" onclick="switchTab('flow', this)">3. 标准化库存流水</button>
+      <button class="tab-btn" onclick="switchTab('exc', this)">4. 异常隔离与闭环</button>
+    </div>
+
+    <!-- Tab 1: Reconciliation -->
+    <section id="tab-recon" class="panel active">
+      <h2>快照 + 流水双轨自动勾稽（期初 + 入库 - 出库 ± 调整 = 理论期末 vs. 实际期末快照）</h2>
+      <p class="desc">通过复合唯一键去重与固定 0 点快照基准，自动识别账实差异并定位至具体单据类型。</p>
+      <table>
+        <thead>
+          <tr>
+            <th>虚拟仓库</th>
+            <th>标准 SKU</th>
+            <th class="num">期初快照</th>
+            <th class="num">入库/上架</th>
+            <th class="num">销售/调拨出</th>
+            <th class="num">盘盈亏/退件</th>
+            <th class="num">理论期末</th>
+            <th class="num">实际期末快照</th>
+            <th class="num">差异</th>
+            <th>核对状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>海外仓 A（欧洲）</td>
+            <td>DEMO-SKU-001</td>
+            <td class="num">500</td>
+            <td class="num">200</td>
+            <td class="num">-320</td>
+            <td class="num">+5</td>
+            <td class="num">385</td>
+            <td class="num">385</td>
+            <td class="num">0</td>
+            <td><span class="badge badge-ok">勾稽通过</span></td>
+          </tr>
+          <tr>
+            <td>平台仓 B（北美）</td>
+            <td>DEMO-SKU-002</td>
+            <td class="num">800</td>
+            <td class="num">0</td>
+            <td class="num">-410</td>
+            <td class="num">0</td>
+            <td class="num">390</td>
+            <td class="num">390</td>
+            <td class="num">0</td>
+            <td><span class="badge badge-ok">勾稽通过</span></td>
+          </tr>
+          <tr>
+            <td>海外仓 C（中东）</td>
+            <td>DEMO-SKU-003</td>
+            <td class="num">300</td>
+            <td class="num">120</td>
+            <td class="num">-180</td>
+            <td class="num">0</td>
+            <td class="num">240</td>
+            <td class="num">220</td>
+            <td class="num" style="color: var(--danger); font-weight: bold;">-20</td>
+            <td><span class="badge badge-err">差异待核销</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Tab 2: Orders -->
+    <section id="tab-order" class="panel">
+      <h2>虚拟多平台订单与履约结算映射</h2>
+      <p class="desc">展示订单 → 履约仓库 → 平台结算金额的统一维度关联（虚拟金额）。</p>
+      <table>
+        <thead>
+          <tr>
+            <th>虚拟订单号</th>
+            <th>渠道平台</th>
+            <th>履约仓库</th>
+            <th>标准 SKU</th>
+            <th class="num">数量</th>
+            <th class="num">虚拟结算额 (USD)</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ORD-202611-0001</td>
+            <td>平台 A（欧洲站）</td>
+            <td>海外仓 A（欧洲）</td>
+            <td>DEMO-SKU-001</td>
+            <td class="num">2</td>
+            <td class="num">79.80</td>
+            <td><span class="badge badge-ok">已履约/已结算</span></td>
+          </tr>
+          <tr>
+            <td>ORD-202611-0002</td>
+            <td>平台 B（北美站）</td>
+            <td>平台仓 B（北美）</td>
+            <td>DEMO-SKU-002</td>
+            <td class="num">1</td>
+            <td class="num">129.00</td>
+            <td><span class="badge badge-ok">已履约/已结算</span></td>
+          </tr>
+          <tr>
+            <td>ORD-202611-0003</td>
+            <td>独立站</td>
+            <td>海外仓 C（中东）</td>
+            <td>DEMO-SKU-003</td>
+            <td class="num">3</td>
+            <td class="num">210.00</td>
+            <td><span class="badge badge-warn">在途待结算</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Tab 3: Flows -->
+    <section id="tab-flow" class="panel">
+      <h2>标准化库存流水明细（统一正负号与时间戳口径）</h2>
+      <p class="desc">将异构海外仓 API 返回的不同格式统一为标准单据类型、UTC+8 标准时间与有符号数量。</p>
+      <table>
+        <thead>
+          <tr>
+            <th>标准流水号（幂等键）</th>
+            <th>发生时间</th>
+            <th>仓库</th>
+            <th>标准 SKU</th>
+            <th>单据类型</th>
+            <th class="num">变动数量</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>FLW-EU-20261105-01</td>
+            <td>2026-11-05 14:20</td>
+            <td>海外仓 A（欧洲）</td>
+            <td>DEMO-SKU-001</td>
+            <td>国内直发上架入库</td>
+            <td class="num" style="color: var(--success);">+200</td>
+          </tr>
+          <tr>
+            <td>FLW-EU-20261112-09</td>
+            <td>2026-11-12 09:15</td>
+            <td>海外仓 A（欧洲）</td>
+            <td>DEMO-SKU-001</td>
+            <td>退件质检入库</td>
+            <td class="num" style="color: var(--success);">+5</td>
+          </tr>
+          <tr>
+            <td>FLW-ME-20261128-03</td>
+            <td>2026-11-28 23:45</td>
+            <td>海外仓 C（中东）</td>
+            <td>DEMO-SKU-003</td>
+            <td>跨仓调拨出库（待对方入库）</td>
+            <td class="num" style="color: var(--danger);">-20</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Tab 4: Exceptions -->
+    <section id="tab-exc" class="panel">
+      <h2>异常隔离队列与跨部门闭环台账</h2>
+      <p class="desc">避免单点异常拖垮全局月度对账；每个异常明确归属部门、原因与处理动作。</p>
+      <table>
+        <thead>
+          <tr>
+            <th>异常编号</th>
+            <th>异常类型</th>
+            <th>涉及仓库 / SKU</th>
+            <th>差异影响</th>
+            <th>协同责任方</th>
+            <th>处理状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>EXC-202611-001</td>
+            <td>跨期调拨在途未入账</td>
+            <td>海外仓 C / DEMO-SKU-003</td>
+            <td>-20 件（在途确认）</td>
+            <td>仓储物流 + 财务</td>
+            <td><span class="badge badge-warn">处理中（待补录）</span></td>
+          </tr>
+          <tr>
+            <td>EXC-202611-002</td>
+            <td>新上架 SKU 映射缺失</td>
+            <td>平台 D / DEMO-NEW-01</td>
+            <td>拦截未入正式表</td>
+            <td>运营接口人</td>
+            <td><span class="badge badge-ok">已补映射并重跑</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      ERP 业财一体化求职案例 · 轻量交互示意页 · 仅含虚构演示数据
+    </footer>
+  </div>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
